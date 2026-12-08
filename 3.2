@@ -1,0 +1,60 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee {
+private:
+    int empId;
+    string name;
+    float basicSalary;
+    float bonus;
+
+public:
+    Employee() {
+        empId = 0;
+        name = "Unknown";
+        basicSalary = 0;
+        bonus = 0;
+        cout << "Default constructor called.\n";
+    }
+
+    Employee(int id, string n, float salary, float b) {
+        empId = id;
+        name = n;
+        basicSalary = salary;
+        bonus = b;
+        cout << "Parameterized constructor called.\n";
+    }
+
+    float totalSalary() const {
+        return basicSalary + bonus;
+    }
+
+    void display() const {
+        cout << "\nEmployee ID: " << empId
+             << "\nName: " << name
+             << "\nBasic salary: " << basicSalary
+             << "\nBonus: " << bonus
+             << "\nTotal salary: " << totalSalary() << '\n';
+    }
+};
+
+int main() {
+    Employee e1;
+    e1.display();
+
+    int id;
+    string name;
+    float salary, bonus;
+    cout << "\nEnter employee ID: ";
+    cin >> id;
+    cin.ignore();
+    cout << "Enter employee name: ";
+    getline(cin, name);
+    cout << "Enter basic salary and bonus: ";
+    cin >> salary >> bonus;
+
+    Employee e2(id, name, salary, bonus);
+    e2.display();
+    return 0;
+}

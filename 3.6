@@ -1,0 +1,43 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Book {
+private:
+    int bookId;
+    string title;
+    float price;
+
+public:
+    Book(int id, string t, float p) {
+        bookId = id;
+        title = t;
+        price = p;
+    }
+
+    // Copy constructor
+    Book(const Book &other) {
+        bookId = other.bookId;
+        title = other.title;
+        price = other.price;
+        cout << "Copy constructor called.\n";
+    }
+
+    void display() const {
+        cout << "Book ID: " << bookId
+             << "\nTitle: " << title
+             << "\nPrice: " << price << "\n\n";
+    }
+};
+
+int main() {
+    Book original(101, "C++ Basics", 450.0f);
+    Book copied(original);
+
+    cout << "Original book:\n";
+    original.display();
+
+    cout << "Copied book:\n";
+    copied.display();
+    return 0;
+}

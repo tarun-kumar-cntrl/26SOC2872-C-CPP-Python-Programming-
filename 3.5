@@ -1,0 +1,49 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+private:
+    int rollNumber;
+    string name;
+    float marks[3];
+    float total;
+    float percentage;
+
+public:
+    void acceptDetails() {
+        cout << "Enter roll number: ";
+        cin >> rollNumber;
+        cin.ignore();
+        cout << "Enter name: ";
+        getline(cin, name);
+
+        cout << "Enter marks in 3 subjects: ";
+        for (int i = 0; i < 3; i++) {
+            cin >> marks[i];
+        }
+    }
+
+    void calculateResult() {
+        total = 0;
+        for (int i = 0; i < 3; i++) total += marks[i];
+        percentage = total / 3.0f;
+    }
+
+    void display() const {
+        cout << "\n--- Student Result ---\n";
+        cout << "Roll number: " << rollNumber << '\n';
+        cout << "Name: " << name << '\n';
+        cout << "Total marks: " << total << "/300\n";
+        cout << "Percentage: " << percentage << "%\n";
+        cout << "Result: " << (percentage >= 40 ? "PASS" : "FAIL") << '\n';
+    }
+};
+
+int main() {
+    Student s;
+    s.acceptDetails();
+    s.calculateResult();
+    s.display();
+    return 0;
+}

@@ -1,0 +1,48 @@
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+private:
+    float length, breadth;
+
+public:
+    void setDimensions(float l, float b) {
+        length = l;
+        breadth = b;
+    }
+
+    float calculateArea();
+    float calculatePerimeter();
+    void display();
+};
+
+float Rectangle::calculateArea() {
+    return length * breadth;
+}
+
+float Rectangle::calculatePerimeter() {
+    return 2 * (length + breadth);
+}
+
+void Rectangle::display() {
+    cout << "Length: " << length << '\n';
+    cout << "Breadth: " << breadth << '\n';
+    cout << "Area: " << calculateArea() << '\n';
+    cout << "Perimeter: " << calculatePerimeter() << '\n';
+}
+
+int main() {
+    Rectangle r;
+    float l, b;
+    cout << "Enter length and breadth: ";
+    cin >> l >> b;
+
+    if (l <= 0 || b <= 0) {
+        cout << "Dimensions must be positive.\n";
+        return 1;
+    }
+
+    r.setDimensions(l, b);
+    r.display();
+    return 0;
+}
